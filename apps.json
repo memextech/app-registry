@@ -1,7 +1,7 @@
 [
   {
     "name": "Github",
-    "description": "This app lets Memex use the GitHub API, enabling file operations, repository management, search functionality, and more.",
+    "description": "This app lets Workshop use GitHub's official MCP server, enabling file operations, repository management, issues, pull requests, search and more.",
     "icon": {
       "type": "url",
       "url": {
@@ -11,12 +11,12 @@
     },
     "category": "Utilities",
     "price": "Free",
-    "developer": "MCP",
-    "sourceUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github",
+    "developer": "GitHub",
+    "sourceUrl": "https://github.com/github/github-mcp-server",
     "config": {
       "mcpKey": "github",
       "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"]
+      "args": ["-y", "mcp-remote", "https://api.githubcopilot.com/mcp/", "--header", "Authorization: Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"]
     },
     "features": [
       {
@@ -33,7 +33,7 @@
     "setup": [
       {
         "label": "Create a GitHub Personal Access Token",
-        "value": "Create a personal access token for your account: [https://github.com/settings/tokens](https://github.com/settings/tokens)",
+        "value": "Create a personal access token for your account: [https://github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). Grant only the repositories and permissions you want Workshop to use, for example Contents, Issues and Pull requests. A classic token needs the `repo` and `read:org` scopes. Workshop connects to GitHub's hosted MCP server at api.githubcopilot.com with this token.",
         "type": "text"
       },
       {
@@ -42,54 +42,6 @@
         "placeholder": "Enter your GitHub Personal Access Token",
         "value": "Enter your GitHub Personal Access Token",
         "key": "GITHUB_PERSONAL_ACCESS_TOKEN"
-      }
-    ]
-  },
-  {
-    "name": "Slack",
-    "description": "Allows Memex to interact with Slack",
-    "sourceUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack",
-    "icon": {
-      "type": "url",
-      "url": {
-        "light": "https://raw.githubusercontent.com/memextech/app-registry/refs/heads/main/assets/slack.svg",
-        "dark": "https://raw.githubusercontent.com/memextech/app-registry/refs/heads/main/assets/slack.svg"
-      }
-    },
-    "category": "Communication",
-    "price": "Free",
-    "developer": "Slack",
-    "config": {
-      "mcpKey": "slack",
-      "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-slack"]
-    },
-    "features": [
-      {
-        "name": "Ask Memex about your Slack issues",
-        "description": "Ask Memex about your Slack issues",
-        "prompt": "What are the most important issues in my customer Slack channels?"
-      },
-      {
-        "name": "Get a tldr of a Slack conversation",
-        "description": "Get a tldr of a Slack conversation",
-        "prompt": "Give me a tldr of this thread in Slack..."
-      }
-    ],
-    "setup": [
-      {
-        "label": "Slack Bot Token",
-        "type": "input",
-        "placeholder": "Enter your Slack bot token",
-        "value": "Enter your Bot User OAuth Token (starts with `xoxb-`). Follow the [setup instructions](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack#setup) to create your Slack App and get this token.",
-        "key": "SLACK_BOT_TOKEN"
-      },
-      {
-        "label": "Slack Team ID",
-        "type": "input",
-        "placeholder": "Enter your Slack team ID",
-        "value": "Each workspace in Slack has a unique Team ID. Follow these [instructions](https://slack.com/intl/en-gb/help/articles/221769328-Locate-your-Slack-URL-or-ID#find-your-workspace-or-org-id) to locate it.",
-        "key": "SLACK_TEAM_ID"
       }
     ]
   },
@@ -216,11 +168,11 @@
     "category": "Development",
     "price": "Free",
     "developer": "Neon",
-    "sourceUrl": "https://github.com/neondatabase-labs/mcp-server-neon",
+    "sourceUrl": "https://github.com/neondatabase/mcp-server-neon",
     "config": {
       "mcpKey": "neon",
       "runtime": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.neon.tech/sse"]
+      "args": ["-y", "mcp-remote", "https://mcp.neon.tech/mcp"]
     },
     "features": [
       {
