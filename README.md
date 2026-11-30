@@ -21,7 +21,6 @@ The registry currently includes apps for:
 - Time services
 - Hacker News integration
 - Linear project management
-- Slack communication
 - Obsidian note-taking
 - Rember flashcards
 
