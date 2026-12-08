@@ -318,7 +318,7 @@
     "config": {
       "mcpKey": "hn",
       "runtime": "uvx",
-      "args": ["mcp-hn"]
+      "args": ["--with", "mcp<2", "mcp-hn"]
     },
     "features": [
       {
