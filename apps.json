@@ -1,7 +1,7 @@
 [
   {
     "name": "Github",
-    "description": "This app lets Memex use the GitHub API, enabling file operations, repository management, search functionality, and more.",
+    "description": "GitHub's official MCP server: repositories, issues, pull requests, Actions and code search through the GitHub API.",
     "icon": {
       "type": "url",
       "url": {
@@ -11,12 +11,12 @@
     },
     "category": "Utilities",
     "price": "Free",
-    "developer": "MCP",
-    "sourceUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github",
+    "developer": "GitHub",
+    "sourceUrl": "https://github.com/github/github-mcp-server",
     "config": {
       "mcpKey": "github",
       "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github@2025.4.8"]
+      "args": ["-y", "mcp-remote@0.18.0", "https://api.githubcopilot.com/mcp/", "--header", "Authorization:Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"]
     },
     "features": [
       {
@@ -33,7 +33,7 @@
     "setup": [
       {
         "label": "Create a GitHub Personal Access Token",
-        "value": "Create a personal access token for your account: [https://github.com/settings/tokens](https://github.com/settings/tokens)",
+        "value": "Create a personal access token with the scopes you want the agent to use: [https://github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens)",
         "type": "text"
       },
       {
@@ -47,8 +47,8 @@
   },
   {
     "name": "Slack",
-    "description": "Allows Memex to interact with Slack",
-    "sourceUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack",
+    "description": "Read and search Slack channels and threads, and optionally post messages.",
+    "sourceUrl": "https://github.com/korotovsky/slack-mcp-server",
     "icon": {
       "type": "url",
       "url": {
@@ -58,11 +58,11 @@
     },
     "category": "Communication",
     "price": "Free",
-    "developer": "Slack",
+    "developer": "korotovsky",
     "config": {
       "mcpKey": "slack",
       "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-slack@2025.4.25"]
+      "args": ["-y", "slack-mcp-server@1.3.0", "--transport", "stdio"]
     },
     "features": [
       {
@@ -80,16 +80,9 @@
       {
         "label": "Slack Bot Token",
         "type": "input",
-        "placeholder": "Enter your Slack bot token",
-        "value": "Enter your Bot User OAuth Token (starts with `xoxb-`). Follow the [setup instructions](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack#setup) to create your Slack App and get this token.",
-        "key": "SLACK_BOT_TOKEN"
-      },
-      {
-        "label": "Slack Team ID",
-        "type": "input",
-        "placeholder": "Enter your Slack team ID",
-        "value": "Each workspace in Slack has a unique Team ID. Follow these [instructions](https://slack.com/intl/en-gb/help/articles/221769328-Locate-your-Slack-URL-or-ID#find-your-workspace-or-org-id) to locate it.",
-        "key": "SLACK_TEAM_ID"
+        "placeholder": "Enter your Slack bot token (xoxb-...)",
+        "value": "Enter your Bot User OAuth Token (starts with `xoxb-`). See the [authentication setup](https://github.com/korotovsky/slack-mcp-server/blob/master/docs/01-authentication-setup.md). The bot only sees channels it has been invited to.",
+        "key": "SLACK_MCP_XOXB_TOKEN"
       }
     ]
   },
