@@ -16,7 +16,7 @@
     "config": {
       "mcpKey": "github",
       "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"]
+      "args": ["-y", "@modelcontextprotocol/server-github@2025.4.8"]
     },
     "features": [
       {
@@ -62,7 +62,7 @@
     "config": {
       "mcpKey": "slack",
       "runtime": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-slack"]
+      "args": ["-y", "@modelcontextprotocol/server-slack@2025.4.25"]
     },
     "features": [
       {
@@ -110,7 +110,7 @@
     "config": {
       "mcpKey": "netlify",
       "runtime": "npx",
-      "args": ["-y", "@netlify/mcp"]
+      "args": ["-y", "@netlify/mcp@1.22.1"]
     },
     "features": [
       {
@@ -166,7 +166,7 @@
     "config": {
       "mcpKey": "playwright",
       "runtime": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["-y", "@playwright/mcp@0.0.86"]
     },
     "features": [
       {
@@ -220,7 +220,7 @@
     "config": {
       "mcpKey": "neon",
       "runtime": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.neon.tech/sse"]
+      "args": ["-y", "mcp-remote@0.18.0", "https://mcp.neon.tech/sse"]
     },
     "features": [
       {
@@ -269,7 +269,7 @@
     "config": {
       "mcpKey": "context7",
       "runtime": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+      "args": ["-y", "@upstash/context7-mcp@4.9.8"]
     },
     "features": [
       {
@@ -318,7 +318,7 @@
     "config": {
       "mcpKey": "hn",
       "runtime": "uvx",
-      "args": ["--with", "mcp<2", "mcp-hn"]
+      "args": ["--with", "mcp<2", "mcp-hn==0.1.0"]
     },
     "features": [
       {
@@ -351,7 +351,7 @@
     "config": {
       "mcpKey": "claude-task-master",
       "runtime": "npx",
-      "args": ["-y", "task-master-ai"]
+      "args": ["-y", "task-master-ai@0.43.1"]
     },
     "features": [
       {
